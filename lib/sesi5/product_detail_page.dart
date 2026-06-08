@@ -61,14 +61,10 @@ class ProductDetailPage extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),
                 onPressed: () {
-                  Navigator.pushNamed(
-                    context,
-                    '/checkout',
-                    arguments: product, // teruskan Product ke halaman checkout
-                  );
+                  Navigator.pop(context, true);
                 },
                 child: const Text(
-                  'Buy Now',
+                  'Delete this item',
                   style: TextStyle(fontSize: 16, color: Colors.white),
                 ),
               ),

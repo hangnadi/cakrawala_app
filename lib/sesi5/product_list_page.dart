@@ -15,8 +15,14 @@ class Product {
   });
 }
 
-class ProductListPage extends StatelessWidget {
-  ProductListPage({super.key});
+class ProductListPage extends StatefulWidget {
+  const ProductListPage({super.key});
+
+  @override
+  State<ProductListPage> createState() => _ProductListPageState();
+}
+
+class _ProductListPageState extends State<ProductListPage> {
 
   final List<Product> products = [
     Product(
@@ -69,12 +75,17 @@ class ProductListPage extends StatelessWidget {
         itemBuilder: (context, index) {
           final product = products[index];
           return GestureDetector(
-            onTap: () {
-              Navigator.pushNamed(
+            onTap: () async {
+              final result = await Navigator.pushNamed(
                 context,
                 "/product-detail",
                 arguments: product,
               );
+              if (result == true) {
+                setState(() {
+                  products.removeAt(index);
+                });
+              }
             },
             child: Card(
               elevation: 4,

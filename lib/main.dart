@@ -1,3 +1,4 @@
+import 'package:cakrawala_app/profile/profile_page.dart';
 import 'package:cakrawala_app/sesi4/belajar_state.dart';
 import 'package:cakrawala_app/sesi5/checkout_page.dart';
 import 'package:cakrawala_app/sesi5/product_detail_page.dart';
@@ -22,8 +23,7 @@ class MyApp extends StatelessWidget {
       // widget via ModalRoute.of(context)!.settings.arguments
       initialRoute: '/product-list', // halaman pertama yang dibuka
       routes: {
-        '/': (context) => ProductListPage(),
-        '/product-list': (context) => ProductListPage(),
+        '/': (context) => HalamanUtama(),
         '/product-detail': (context) => const ProductDetailPage(),
         '/checkout': (context) => const CheckoutPage(),
       },
@@ -41,37 +41,31 @@ class HalamanUtama extends StatefulWidget {
 }
 
 class _HalamanUtamaState extends State<HalamanUtama> {
-  int counter = 0;
-  String pesan = 'Belum ditekan';
 
-  void tambah() {
+  int currentPositon = 0;
+
+  final List<Widget> _pages = [
+    ProductListPage(),
+    ProfilePage(),
+  ];
+
+  void _onTabTapped(int index) {
     setState(() {
-      counter++;
-      pesan = 'Sudah ditekan $counter kali';
+      currentPositon = index;
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Belajar State'),
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              pesan,
-              style: const TextStyle(fontSize: 20),
-            ),
-            const SizedBox(height: 24),
-            ElevatedButton(
-              onPressed: tambah,
-              child: const Text('Tekan Saya'),
-            ),
-          ],
-        ),
+      body: _pages[currentPositon],
+      bottomNavigationBar: BottomNavigationBar(
+          onTap: _onTabTapped,
+          currentIndex: currentPositon,
+          items: const [
+            BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
+            BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
+          ]
       ),
     );
   }
