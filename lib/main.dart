@@ -22,7 +22,7 @@ class MyApp extends StatelessWidget {
       // widget via ModalRoute.of(context)!.settings.arguments
       initialRoute: '/product-list', // halaman pertama yang dibuka
       routes: {
-        '/': (context) => const HalamanUtama(),
+        '/': (context) => ProductListPage(),
         '/product-list': (context) => ProductListPage(),
         '/product-detail': (context) => const ProductDetailPage(),
         '/checkout': (context) => const CheckoutPage(),
