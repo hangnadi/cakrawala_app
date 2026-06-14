@@ -1,8 +1,9 @@
 import 'package:cakrawala_app/profile/profile_page.dart';
-import 'package:cakrawala_app/sesi4/belajar_state.dart';
 import 'package:cakrawala_app/sesi5/checkout_page.dart';
 import 'package:cakrawala_app/sesi5/product_detail_page.dart';
 import 'package:cakrawala_app/sesi5/product_list_page.dart';
+import 'package:cakrawala_app/sesi8/belajar_sesi_8.dart';
+import 'package:cakrawala_app/sesi8/form_page.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -23,7 +24,7 @@ class MyApp extends StatelessWidget {
       // widget via ModalRoute.of(context)!.settings.arguments
       initialRoute: '/product-list', // halaman pertama yang dibuka
       routes: {
-        '/': (context) => HalamanUtama(),
+        '/': (context) => BelajarSesiDelapan(),
         '/product-detail': (context) => const ProductDetailPage(),
         '/checkout': (context) => const CheckoutPage(),
       },
