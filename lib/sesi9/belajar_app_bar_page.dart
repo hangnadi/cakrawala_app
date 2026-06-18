@@ -46,7 +46,7 @@ class _BelajarAppBarState extends State<BelajarAppBarPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Belajar AppBar'),
-        actions: popUpActionMenu,
+        actions: defaultActionMenu,
       ),
       body: Padding(
         padding: EdgeInsets.all(16),

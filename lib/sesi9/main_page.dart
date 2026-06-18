@@ -70,6 +70,39 @@ class _HalamanUtamaState extends State<HalamanUtama> {
             Navigator.pushNamed(context, '/app-bar');
           },
         ),
+        ListTile(
+          leading: Icon(Icons.access_alarm),
+          title: Text('Belajar Form Page'),
+          onTap: () {
+            /** use navigation */
+            Navigator.pop(context);
+            Navigator.pushNamed(context, '/form-page');
+          },
+        ),
+      ],
+    ),
+  );
+
+  Drawer get customDrawer => Drawer(
+    child: ListView(
+      padding: EdgeInsets.zero,
+      children: [
+        DrawerHeader(
+          child: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.people),
+                Text('LIST OF MENU'),
+              ],
+            ),
+          ),
+        ),
+        ListTile(
+          leading: Icon(Icons.home),
+          title: Text('menu1'),
+          onTap: () {},
+        ),
       ],
     ),
   );
