@@ -1,3 +1,4 @@
+import 'package:cakrawala_app/sesi10/interaksi_page.dart';
 import 'package:cakrawala_app/sesi5/checkout_page.dart';
 import 'package:cakrawala_app/sesi5/product_detail_page.dart';
 import 'package:cakrawala_app/sesi5/product_list_page.dart';
@@ -28,6 +29,7 @@ class MyApp extends StatelessWidget {
         '/email-list': (context) => EmailListPage(),
         '/app-bar': (context) => BelajarAppBarPage(),
         '/form-page': (context) => BelajarSesiDelapan(),
+        '/interaction-page': (context) => InteraksiPage(),
       },
 
     );

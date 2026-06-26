@@ -79,6 +79,15 @@ class _HalamanUtamaState extends State<HalamanUtama> {
             Navigator.pushNamed(context, '/form-page');
           },
         ),
+        ListTile(
+          leading: Icon(Icons.access_alarm),
+          title: Text('Belajar Interaksi'),
+          onTap: () {
+            /** use navigation */
+            Navigator.pop(context);
+            Navigator.pushNamed(context, '/interaction-page');
+          },
+        ),
       ],
     ),
   );
